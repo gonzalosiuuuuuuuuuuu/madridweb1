@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madrid: datos y planes para visitarla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f4f7; --surface:#ffffff; --ink:#14213d; --muted:#4d5a70; --line:#d3dae3;
+  --red:#b3173a; --on-red:#ffffff; --sky:#2d6fa3;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0e1626;--surface:#16213a;--ink:#e8edf5;--muted:#a3afc2;--line:#2a3856;--red:#e04a68;--on-red:#0e1626;--sky:#7db7e6}
+}
+:root[data-theme="dark"]{--bg:#0e1626;--surface:#16213a;--ink:#e8edf5;--muted:#a3afc2;--line:#2a3856;--red:#e04a68;--on-red:#0e1626;--sky:#7db7e6}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.65 var(--body)}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:1.4rem;overflow-x:auto;padding-top:.75rem;padding-bottom:.75rem;font-family:var(--display);font-weight:500}
+nav a{color:var(--ink);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--red)}
+.hero{background:var(--red);color:var(--on-red);padding:4rem 0 3rem}
+.stars{display:flex;gap:.7rem;margin-bottom:1.5rem}
+.stars svg{width:1.4rem;height:1.4rem;fill:currentColor}
+.hero h1{font-size:clamp(4.5rem,18vw,12rem);font-weight:800;letter-spacing:-.04em;line-height:.85}
+.hero p{max-width:34rem;font-size:1.25rem;margin:1.5rem 0 0}
+section{padding:3.5rem 0}
+.intro{color:var(--muted);max-width:40rem;margin:.8rem 0 2rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:0 2.5rem;margin:0}
+.facts div{border-top:2px solid var(--ink);padding:.9rem 0 1.4rem}
+.facts dt{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1.1}
+.facts dd{margin:.35rem 0 0;color:var(--muted);font-size:1rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.filters button{font:500 .95rem var(--display);padding:.5rem 1rem;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.places{list-style:none;margin:0;padding:0}
+.places li{display:grid;grid-template-columns:11rem 1fr;gap:.4rem 2rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.places li[hidden]{display:none}
+.places h3{font-size:1.25rem;font-weight:700}
+.places small{display:block;font:500 .85rem var(--display);color:var(--red);margin-top:.25rem}
+.places p{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.food{margin:1.5rem 0 0;padding:0;list-style:none}
+.food li{padding:.8rem 0;border-top:1px solid var(--line)}
+.food b{font-family:var(--display)}
+.tips{padding-left:1.2rem}.tips li{margin-bottom:.8rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem;margin-top:1.5rem}
+.vid{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem}
+.vid:hover{border-color:var(--red)}
+.vid .play{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--red);color:var(--on-red);margin-bottom:.7rem}
+.vid h3{font-size:1.15rem;font-weight:700}.vid p{margin:.4rem 0 0;font-size:.98rem;color:var(--muted)}
+.act{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.5rem;margin-top:1.75rem}
+.act h3{font-size:1.4rem;font-weight:800}
+.q{margin:1.4rem 0 0}.q p{margin:0 0 .5rem;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts button,.btn{font:500 .95rem var(--display);padding:.5rem 1rem;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.opts button.ok{background:#1f7a46;border-color:#1f7a46;color:#fff}
+.opts button.bad{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.fb{min-height:1.5rem;margin:.4rem 0 0;color:var(--muted);font-size:.98rem}
+.score{font:700 1.15rem var(--display);margin-top:1.2rem}
+.pair{display:grid;grid-template-columns:1fr 14rem;gap:.5rem 1.25rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line)}
+.pair select{font:1rem var(--body);padding:.45rem;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.pair.ok select{border-color:#1f7a46}.pair.bad select{border-color:var(--red)}
+@media (max-width:720px){.pair{grid-template-columns:1fr}.places li{grid-template-columns:1fr}.two{grid-template-columns:1fr;gap:2.5rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14"/><rect x="3" y="3" width="14" height="14" transform="rotate(45 10 10)"/></symbol>
+</svg>
+
+<nav aria-label="Secciones"><div class="wrap">
+  <a href="#datos">Datos</a><a href="#hacer">Qué hacer</a><a href="#comer">Comer</a><a href="#cuando">Cuándo ir</a><a href="#consejos">Consejos</a><a href="#videos">Vídeos</a><a href="#actividades">Actividades</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="stars" role="img" aria-label="Siete estrellas de la bandera de Madrid">
+    <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+  </div>
+  <h1>Madrid</h1>
+  <p>La capital de España a 650 metros de altitud: museos de primer nivel, parques enormes, tapas a cualquier hora y una vida de calle que no baja el ritmo.</p>
+</div></header>
+
+<main>
+<section id="datos"><div class="wrap">
+  <h2>Datos importantes</h2>
+  <p class="intro">Lo básico para situarte antes de llegar.</p>
+  <dl class="facts">
+    <div><dt>Desde 1561</dt><dd>Capital de España, desde que Felipe II instaló aquí la corte.</dd></div>
+    <div><dt>3,4 millones</dt><dd>Habitantes en la ciudad. En el área metropolitana se acercan a 7 millones.</dd></div>
+    <div><dt>≈ 650 m</dt><dd>De altitud: es una de las capitales más altas de Europa.</dd></div>
+    <div><dt>Km 0</dt><dd>En la Puerta del Sol, de donde parten las carreteras radiales de España.</dd></div>
+    <div><dt>El oso y el madroño</dt><dd>El símbolo de la ciudad. Su estatua está en la Puerta del Sol.</dd></div>
+    <div><dt>15 de mayo</dt><dd>San Isidro, patrón de Madrid, con fiestas, verbenas y pradera en la ciudad.</dd></div>
+  </dl>
+</div></section>
+
+<section id="hacer" class="band"><div class="wrap">
+  <h2>Qué hacer en Madrid</h2>
+  <p class="intro">Elige una categoría para ver solo lo que te interesa.</p>
+  <div class="filters" role="group" aria-label="Filtrar por categoría">
+    <button type="button" data-f="todo" aria-pressed="true">Todo</button>
+    <button type="button" data-f="arte" aria-pressed="false">Arte e historia</button>
+    <button type="button" data-f="aire" aria-pressed="false">Aire libre</button>
+    <button type="button" data-f="ocio" aria-pressed="false">Ocio y compras</button>
+    <button type="button" data-f="fuera" aria-pressed="false">Excursiones</button>
+  </div>
+  <ul class="places" id="places">
+    <li data-c="arte"><div><h3>Museo del Prado</h3><small>Arte e historia</small></div><p>Velázquez, Goya, El Greco y Rubens en una de las mejores pinacotecas del mundo. Reserva entrada y dedica al menos tres horas.</p></li>
+    <li data-c="arte"><div><h3>Museo Reina Sofía</h3><small>Arte e historia</small></div><p>Arte moderno y contemporáneo, con el <em>Guernica</em> de Picasso como pieza central. Junto con el Prado y el Thyssen forma el Paseo del Arte.</p></li>
+    <li data-c="arte"><div><h3>Palacio Real</h3><small>Arte e historia</small></div><p>Residencia oficial de la Corona, usada para actos de Estado. Salones, armería y farmacia real. Al lado tienes la catedral de la Almudena.</p></li>
+    <li data-c="arte"><div><h3>Plaza Mayor y Madrid de los Austrias</h3><small>Arte e historia</small></div><p>Pasea por la plaza del siglo XVII, el Mercado de San Miguel y las calles de la Latina hasta la Puerta del Sol.</p></li>
+    <li data-c="aire"><div><h3>Parque del Retiro</h3><small>Aire libre</small></div><p>Declarado Patrimonio Mundial por la UNESCO. Alquila una barca en el estanque, visita el Palacio de Cristal y descansa a la sombra.</p></li>
+    <li data-c="aire"><div><h3>Templo de Debod</h3><small>Aire libre</small></div><p>Un templo egipcio auténtico, regalo de Egipto a España. Ve al atardecer: es uno de los mejores miradores de la ciudad.</p></li>
+    <li data-c="aire"><div><h3>Casa de Campo y Madrid Río</h3><small>Aire libre</small></div><p>Rutas en bici o a pie junto al Manzanares y el parque urbano más grande de la ciudad, con teleférico y lago.</p></li>
+    <li data-c="ocio"><div><h3>Gran Vía</h3><small>Ocio y compras</small></div><p>La avenida de los teatros, musicales, cines y edificios históricos. Mira hacia arriba: las fachadas son lo mejor.</p></li>
+    <li data-c="ocio"><div><h3>El Rastro</h3><small>Ocio y compras</small></div><p>El mercadillo de los domingos y festivos en La Latina. Ve temprano y termina con un vermut en una terraza.</p></li>
+    <li data-c="ocio"><div><h3>Fútbol en el Bernabéu o el Metropolitano</h3><small>Ocio y compras</small></div><p>Ver un partido del Real Madrid o del Atlético es una experiencia en sí misma. También hay visitas al estadio.</p></li>
+    <li data-c="fuera"><div><h3>Toledo y Segovia</h3><small>Excursiones</small></div><p>Dos ciudades Patrimonio de la Humanidad a unos 30 minutos en tren de alta velocidad: casco medieval en una y acueducto romano en la otra.</p></li>
+    <li data-c="fuera"><div><h3>El Escorial y Alcalá de Henares</h3><small>Excursiones</small></div><p>El monasterio de Felipe II en la sierra y la ciudad natal de Cervantes, con su universidad histórica.</p></li>
+  </ul>
+</div></section>
+
+<section id="comer"><div class="wrap two">
+  <div>
+    <h2>Qué comer</h2>
+    <ul class="food">
+      <li><b>Bocadillo de calamares.</b> El clásico de la zona de la Plaza Mayor.</li>
+      <li><b>Cocido madrileño.</b> Plato de cuchara en tres vuelcos: sopa, garbanzos y carnes.</li>
+      <li><b>Tortilla de patatas y croquetas.</b> Pídelas en cualquier bar de barrio.</li>
+      <li><b>Churros con chocolate.</b> Para el desayuno o después de una noche larga.</li>
+      <li><b>Vermut.</b> El aperitivo de los domingos, con aceituna y sifón.</li>
+    </ul>
+  </div>
+  <div id="cuando">
+    <h2>Cuándo ir</h2>
+    <ul class="food">
+      <li><b>Primavera y otoño.</b> Temperaturas suaves y terrazas llenas: la mejor época.</li>
+      <li><b>Verano.</b> Calor seco, con máximas de 35 °C en julio. La vida se traslada a la noche.</li>
+      <li><b>Invierno.</b> Frío seco y cielos muy claros. Navidad llena las calles de luces y mercadillos.</li>
+      <li><b>Mayo.</b> Fiestas de San Isidro. <b>Principios de julio:</b> el Orgullo.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="consejos" class="band"><div class="wrap">
+  <h2>Consejos prácticos</h2>
+  <ol class="tips" style="margin-top:1.5rem;max-width:44rem">
+    <li><b>Horarios.</b> Se come hacia las 14:00–15:30 y se cena a partir de las 21:00. Muchos restaurantes cierran la cocina entre ambas.</li>
+    <li><b>Transporte.</b> El metro llega a casi todas partes y el aeropuerto de Barajas tiene conexión directa. El centro se recorre muy bien a pie.</li>
+    <li><b>Museos.</b> Reserva entrada online y consulta las franjas gratuitas, porque cambian según el museo y la época.</li>
+    <li><b>Carteristas.</b> Ten cuidado en el metro, la Puerta del Sol y el Rastro. Lleva el móvil y la cartera a la vista.</li>
+    <li><b>Calzado.</b> Madrid es una ciudad de cuestas suaves y muchas horas andando: lleva zapatos cómodos.</li>
+  </ol>
+</div></section>
+<section id="videos"><div class="wrap">
+  <h2>Vídeos y recursos</h2>
+  <p class="intro">Vídeos y reportajes relacionados con lo que has leído en esta página. Se abren en una pestaña nueva.</p>
+  <div class="vids">
+    <a class="vid" href="https://www.museodelprado.es/en/whats-on/multimedia/welcome-museo-nacional-del-prado/f91326cc-7a18-4027-abda-c2868d91c6d1" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><h3>Bienvenidos al Museo del Prado</h3><p><strong>Vídeo.</strong> Vídeo oficial del museo. Va con la sección «Arte e historia».</p></a>
+    <a class="vid" href="https://www.esmadrid.com/paisaje-de-la-luz-madrid-lista-patrimonio-humanidad-unesco" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><h3>Paisaje de la Luz: el Retiro y el Paseo del Prado</h3><p><strong>Reportaje.</strong> Reportaje de esMADRID sobre el parque y el Paseo del Arte, Patrimonio Mundial de la UNESCO desde 2021.</p></a>
+    <a class="vid" href="https://vimeo.com/553080811" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><h3>10 planes para vivir Madrid</h3><p><strong>Vídeo.</strong> Vídeo del Ayuntamiento, premiado en 2022, con planes como museos, arte y vida de calle.</p></a>
+    <a class="vid" href="https://w3.esmadrid.com/en/node/698" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><h3>10 ways to experience Madrid</h3><p><strong>Vídeo.</strong> Pieza animada de esMADRID con propuestas turísticas y culturales de la ciudad.</p></a>
+    <a class="vid" href="https://www.esmadrid.com/recetas-madrid" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><h3>Recetas de Madrid</h3><p><strong>Recetas.</strong> Cocineros madrileños explican el cocido, los callos, la tortilla, las croquetas y el bocadillo de calamares. Va con la sección «Qué comer».</p></a>
+  </div>
+</div></section>
+
+<section id="actividades" class="band"><div class="wrap">
+  <h2>Actividades interactivas</h2>
+  <p class="intro">Comprueba lo que has aprendido sobre Madrid.</p>
+  <div class="act" id="quiz"><h3>Test de opción múltiple: ¿cuánto sabes de Madrid?</h3><div id="qs"></div><div class="score" id="score" aria-live="polite"></div><button class="btn" type="button" id="qreset" hidden style="margin-top:.8rem">Repetir el test</button></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Los datos son orientativos: confirma horarios y precios antes de viajar.</div></footer>
+
+<script>
+(function(){
+  var buttons=document.querySelectorAll(".filters button");
+  var items=document.querySelectorAll("#places li");
+  buttons.forEach(function(b){
+    b.addEventListener("click",function(){
+      var f=b.getAttribute("data-f");
+      buttons.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      items.forEach(function(li){li.hidden=!(f==="todo"||li.getAttribute("data-c")===f)});
+    });
+  });
+})();
+(function(){
+  var Q=[
+    {t:"¿En qué año se convirtió Madrid en capital de España?",o:["1492","1561","1812","1936"],a:1,e:"Felipe II instaló aquí la corte en 1561."},
+    {t:"¿Qué famosa obra de Picasso se expone en el Museo Reina Sofía?",o:["Las Meninas","El jardín de las delicias","Guernica","La maja desnuda"],a:2,e:"El Guernica es la pieza central del museo."},
+    {t:"¿Qué animal y qué árbol forman el símbolo de Madrid?",o:["Toro y encina","Oso y madroño","León y olivo","Águila y pino"],a:1,e:"El oso y el madroño, con su estatua en la Puerta del Sol."},
+    {t:"¿Qué día se celebra San Isidro, patrón de Madrid?",o:["15 de mayo","6 de enero","24 de junio","12 de octubre"],a:0,e:"San Isidro se celebra cada 15 de mayo."},
+    {t:"¿Dónde está el kilómetro cero de las carreteras españolas?",o:["Plaza Mayor","Puerta de Alcalá","Puerta del Sol","Plaza de Cibeles"],a:2,e:"El Km 0 está en la Puerta del Sol."}
+    ,{t:"¿Qué lugar es un templo egipcio auténtico, regalo de Egipto a España?",o:["Palacio Real","Plaza Mayor","Templo de Debod","Gran Vía"],a:2,e:"El Templo de Debod, uno de los mejores miradores al atardecer."},
+    {t:"¿Qué mercadillo se celebra los domingos y festivos en La Latina?",o:["Mercado de San Miguel","El Rastro","Matadero Madrid","Mercado de la Paz"],a:1,e:"El Rastro, que conviene visitar temprano."},
+    {t:"¿Qué parque, Patrimonio Mundial de la UNESCO desde 2021, tiene estanque y Palacio de Cristal?",o:["Casa de Campo","Parque del Oeste","Madrid Río","El Retiro"],a:3,e:"El Retiro forma parte del Paisaje de la Luz."},
+    {t:"¿Por qué se dice que el cocido madrileño es «de tres vuelcos»?",o:["Se cocina durante tres horas","Se sirve en tres partes: caldo, garbanzos con verduras y carnes","Lleva tres tipos de legumbre","Se come tres veces por semana"],a:1,e:"Se presenta en tres partes: sopa, garbanzos con verduras y carnes."},
+    {t:"¿Qué dos ciudades Patrimonio de la Humanidad están a unos 30 minutos en tren de alta velocidad?",o:["Ávila y Salamanca","Valencia y Zaragoza","Córdoba y Sevilla","Toledo y Segovia"],a:3,e:"Toledo y Segovia, ideales para una excursión de un día."}
+  ];
+  var qs=document.getElementById("qs"),score=document.getElementById("score"),rb=document.getElementById("qreset");
+  var done,right;
+  function build(){
+    qs.textContent="";score.textContent="";rb.hidden=true;done=0;right=0;
+    Q.forEach(function(q,i){
+      var d=document.createElement("div");d.className="q";
+      var p=document.createElement("p");p.textContent=(i+1)+". "+q.t;d.appendChild(p);
+      var o=document.createElement("div");o.className="opts";
+      var fb=document.createElement("div");fb.className="fb";
+      q.o.forEach(function(txt,k){
+        var b=document.createElement("button");b.type="button";b.textContent=txt;
+        b.addEventListener("click",function(){
+          var bs=o.querySelectorAll("button");
+          bs.forEach(function(x){x.disabled=true});
+          bs[q.a].classList.add("ok");
+          if(k===q.a){right++;fb.textContent="¡Correcto! "+q.e}else{b.classList.add("bad");fb.textContent="No es esa. "+q.e}
+          done++;
+          if(done===Q.length){score.textContent="Tu resultado: "+right+" de "+Q.length;rb.hidden=false}
+        });
+        o.appendChild(b);
+      });
+      d.appendChild(o);d.appendChild(fb);qs.appendChild(d);
+    });
+  }
+  rb.addEventListener("click",build);build();
+
+})();
+</script>
+</body>
+</html>
