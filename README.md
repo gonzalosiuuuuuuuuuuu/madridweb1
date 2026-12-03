@@ -1,6 +1,6 @@
 # Madrid: datos y planes para visitarla
 
-Recurso didáctico sobre Madrid creado para eXeLearning.
+
 
 ## Contenido
 
